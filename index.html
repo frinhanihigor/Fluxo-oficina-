@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1f3a" />
+  <meta name="description" content="Controle simples e rápido do fluxo de veículos da oficina." />
+  <title>Fluxo Oficina</title>
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <p class="eyebrow">PAINEL DA OFICINA</p>
+      <h1>Fluxo Oficina</h1>
+    </div>
+    <button id="btnInstall" class="btn btn-ghost hidden">Instalar</button>
+  </header>
+
+  <main>
+    <section class="summary" id="summary"></section>
+
+    <section class="toolbar">
+      <div class="search-wrap">
+        <span>⌕</span>
+        <input id="searchInput" type="search" placeholder="Buscar placa, cliente ou veículo" />
+      </div>
+      <select id="filterPriority" aria-label="Filtrar prioridade">
+        <option value="">Todas as prioridades</option>
+        <option value="alta">Prioridade alta</option>
+        <option value="normal">Prioridade normal</option>
+      </select>
+      <button id="btnNew" class="btn btn-primary">+ Novo veículo</button>
+    </section>
+
+    <section class="board" id="board"></section>
+  </main>
+
+  <dialog id="vehicleDialog">
+    <form method="dialog" id="vehicleForm">
+      <div class="dialog-head">
+        <div>
+          <p class="eyebrow">CADASTRO</p>
+          <h2 id="dialogTitle">Novo veículo</h2>
+        </div>
+        <button value="cancel" class="icon-btn" aria-label="Fechar">×</button>
+      </div>
+
+      <input type="hidden" id="vehicleId" />
+
+      <div class="grid-2">
+        <label>Placa
+          <input id="plate" maxlength="8" required placeholder="ABC1D23" />
+        </label>
+        <label>Prioridade
+          <select id="priority">
+            <option value="normal">Normal</option>
+            <option value="alta">Alta</option>
+          </select>
+        </label>
+      </div>
+
+      <label>Veículo
+        <input id="car" required placeholder="Ex.: Onix 1.0 Turbo 2022" />
+      </label>
+
+      <label>Cliente
+        <input id="customer" placeholder="Nome do cliente" />
+      </label>
+
+      <div class="grid-2">
+        <label>Status
+          <select id="status">
+            <option value="orcamento">Aguardando orçamento</option>
+            <option value="andamento">Em andamento</option>
+            <option value="pecas">Aguardando peças</option>
+            <option value="pronto">Pronto para entrega</option>
+          </select>
+        </label>
+        <label>Responsável
+          <input id="mechanic" placeholder="Nome do mecânico" />
+        </label>
+      </div>
+
+      <label>Serviço / observações
+        <textarea id="notes" rows="4" placeholder="Ex.: Revisão, troca de embreagem, aguardando bomba d'água..."></textarea>
+      </label>
+
+      <div class="dialog-actions">
+        <button type="button" id="btnDelete" class="btn btn-danger hidden">Excluir</button>
+        <span></span>
+        <button value="cancel" class="btn btn-ghost">Cancelar</button>
+        <button type="submit" class="btn btn-primary">Salvar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="settingsDialog">
+    <form method="dialog">
+      <div class="dialog-head">
+        <div>
+          <p class="eyebrow">CONFIGURAÇÃO</p>
+          <h2>Sincronização</h2>
+        </div>
+        <button value="cancel" class="icon-btn" aria-label="Fechar">×</button>
+      </div>
+      <p class="muted">
+        Esta versão funciona imediatamente no modo local. Para sincronizar entre celulares,
+        preencha o arquivo <strong>firebase-config.js</strong> com os dados do seu projeto Firebase.
+      </p>
+      <div class="status-box" id="syncStatus"></div>
+      <div class="dialog-actions">
+        <span></span><span></span>
+        <button value="cancel" class="btn btn-primary">Entendi</button>
+      </div>
+    </form>
+  </dialog>
+
+  <button id="btnSettings" class="floating" aria-label="Configurações">⚙</button>
+
+  <div id="toast" class="toast"></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
